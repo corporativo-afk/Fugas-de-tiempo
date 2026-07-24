@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Las 10 Fugas de Tiempo ⏳ | Vizier Systems</title>
+<meta name="description" content="No es que te falten ganas. Es que le regalas tus mejores horas a tareas que un sistema bien portado podría resolver por ti. Descubre las 10 fugas de tiempo que le están robando 15 horas a tu semana — y cómo cerrarlas.">
+<meta name="theme-color" content="#5c012b">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Las 10 Fugas de Tiempo ⏳ | Vizier Systems">
+<meta property="og:description" content="El mapa completo de las 10 fugas que le roban 15 horas a la semana a tu negocio — y cómo cerrarlas, una por una.">
+<meta property="og:locale" content="es_CO">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='78' font-size='80'%3E%E2%8F%B3%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600;1,9..144,700&family=Poppins:wght@300;400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --wine:#5c012b;
+    --magenta:#8f1e53;
+    --pink-mid:#c24f85;
+    --pink-light:#f595c2;
+    --pink-pastel:#ffcfe5;
+    --cream:#fff6fa;
+    --ink:#2b0016;
+
+    --display: 'Fraunces', serif;
+    --body: 'Poppins', sans-serif;
+    --hand: 'Caveat', cursive;
+
+    --maxw: 1120px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+
+  body{
+    font-family:var(--body);
+    background:var(--cream);
+    color:var(--ink);
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  img,svg{display:block;max-width:100%;}
+
+  a{color:inherit;text-decoration:none;}
+
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    background:
+      radial-gradient(120% 90% at 15% -10%, var(--magenta) 0%, transparent 55%),
+      radial-gradient(140% 100% at 100% 110%, var(--pink-mid) 0%, transparent 50%),
+      linear-gradient(160deg, var(--wine) 0%, #43011f 100%);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:120px 24px 100px;
+    overflow:hidden;
+  }
+
+  .hero-eyebrow{
+    font-family:var(--hand);
+    font-size:clamp(1.3rem, 3vw, 1.7rem);
+    color:var(--pink-light);
+    letter-spacing:.02em;
+    margin-bottom:14px;
+    opacity:0;
+    transform:translateY(14px);
+    animation:riseIn .8s ease .15s forwards;
+  }
+
+  .hero h1{
+    font-family:var(--display);
+    font-weight:700;
+    color:var(--pink-pastel);
+    font-size:clamp(2.6rem, 7vw, 5.2rem);
+    line-height:1.02;
+    letter-spacing:-0.01em;
+    opacity:0;
+    transform:translateY(26px);
+    animation:riseIn .9s cubic-bezier(.2,.7,.2,1) .35s forwards;
+  }
+
+  .hero h1 em{
+    font-style:italic;
+    font-weight:600;
+    color:#fff;
+    display:block;
+    font-size:1.08em;
+  }
+
+  .hero-sub{
+    max-width:640px;
+    margin:30px auto 0;
+    font-size:clamp(1rem, 2vw, 1.18rem);
+    line-height:1.65;
+    color:var(--pink-pastel);
+    opacity:0;
+    transform:translateY(20px);
+    animation:riseIn .9s ease .55s forwards;
+  }
+
+  .hero-sub strong{color:#fff; font-weight:600;}
+
+  .hero-cta{
+    margin-top:42px;
+    opacity:0;
+    transform:translateY(20px);
+    animation:riseIn .9s ease .75s forwards;
+  }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-family:var(--body);
+    font-weight:600;
+    font-size:1rem;
+    padding:18px 34px;
+    border-radius:100px;
+    border:none;
+    cursor:pointer;
+    background:linear-gradient(100deg, var(--pink-light), var(--pink-mid));
+    color:var(--wine);
+    box-shadow:0 10px 30px -8px rgba(140,20,70,.55);
+    transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s, background .35s;
+  }
+  .btn:hover{
+    transform:translateY(-3px) scale(1.03);
+    box-shadow:0 16px 40px -6px rgba(240,110,170,.65);
+    background:linear-gradient(100deg, #fff, var(--pink-light));
+  }
+  .btn:active{transform:translateY(-1px) scale(.99);}
+  .btn .arrow{transition:transform .35s;}
+  .btn:hover .arrow{transform:translateX(5px);}
+
+  @keyframes riseIn{
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  /* floating drops in hero */
+  .drop-float{
+    position:absolute;
+    border-radius:50% 50% 50% 0;
+    background:var(--pink-light);
+    opacity:.35;
+    filter:blur(.5px);
+    will-change:transform;
+  }
+  .drop-float.d1{width:70px; height:70px; top:14%; left:8%; transform:rotate(-45deg); background:var(--pink-mid); opacity:.4;}
+  .drop-float.d2{width:34px; height:34px; top:66%; left:12%; transform:rotate(30deg);}
+  .drop-float.d3{width:52px; height:52px; top:22%; right:10%; transform:rotate(160deg); background:var(--pink-pastel); opacity:.25;}
+  .drop-float.d4{width:26px; height:26px; top:75%; right:16%; transform:rotate(-70deg);}
+
+  .hero-wave{
+    position:absolute;
+    left:0; right:0; bottom:-2px;
+    line-height:0;
+  }
+
+  /* ---------- INTRO STRIP ---------- */
+  .intro-strip{
+    background:var(--cream);
+    padding:70px 24px 30px;
+    text-align:center;
+  }
+  .intro-strip p{
+    max-width:680px;
+    margin:0 auto;
+    font-size:clamp(1rem,2vw,1.15rem);
+    line-height:1.75;
+    color:#5a1030;
+  }
+  .intro-strip .lead-word{
+    font-family:var(--display);
+    font-style:italic;
+    font-weight:600;
+    color:var(--magenta);
+    font-size:1.15em;
+  }
+
+  /* ---------- FUGAS SECTION ---------- */
+  .fugas-section{
+    position:relative;
+    padding:70px 24px 40px;
+  }
+
+  .section-head{
+    text-align:center;
+    max-width:640px;
+    margin:0 auto 64px;
+  }
+  .section-head .kicker{
+    font-family:var(--hand);
+    font-size:1.4rem;
+    color:var(--pink-mid);
+    display:block;
+    margin-bottom:6px;
+  }
+  .section-head h2{
+    font-family:var(--display);
+    font-weight:700;
+    font-style:italic;
+    font-size:clamp(1.9rem, 4.5vw, 2.8rem);
+    color:var(--wine);
+    line-height:1.15;
+  }
+
+  .timeline{
+    position:relative;
+    max-width:900px;
+    margin:0 auto;
+  }
+  .timeline::before{
+    content:"";
+    position:absolute;
+    top:0; bottom:0; left:34px;
+    width:3px;
+    background:linear-gradient(180deg, var(--pink-mid), var(--pink-light) 40%, var(--pink-pastel) 100%);
+    border-radius:3px;
+  }
+
+  .fuga-card{
+    position:relative;
+    display:grid;
+    grid-template-columns:68px 1fr;
+    gap:22px;
+    margin-bottom:34px;
+    opacity:0;
+    transform:translateY(36px);
+    transition:opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1);
+  }
+  .fuga-card.is-visible{opacity:1; transform:translateY(0);}
+
+  .fuga-marker{
+    position:relative;
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    padding-top:4px;
+  }
+  .drop{
+    --s: 44px;
+    width:var(--s);
+    height:var(--s);
+    border-radius:50% 50% 50% 0;
+    background:linear-gradient(140deg, var(--pink-mid), var(--magenta));
+    transform:rotate(45deg);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 6px 16px -4px rgba(90,10,50,.45);
+    z-index:2;
+    flex-shrink:0;
+  }
+  .drop span{
+    transform:rotate(-45deg);
+    font-family:var(--display);
+    font-weight:700;
+    color:#fff;
+    font-size:calc(var(--s) * .38);
+  }
+
+  .fuga-body{
+    background:#fff;
+    border:1px solid #f4d6e6;
+    border-radius:22px;
+    padding:28px 26px;
+    box-shadow:0 4px 18px -8px rgba(140,30,80,.12);
+    transition:transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .4s, border-color .4s;
+  }
+  .fuga-card:hover .fuga-body{
+    transform:translateY(-5px);
+    box-shadow:0 20px 40px -14px rgba(140,30,80,.28);
+    border-color:var(--pink-light);
+  }
+  .fuga-card:hover .drop{transform:rotate(45deg) scale(1.08);}
+
+  .fuga-title{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:var(--display);
+    font-weight:700;
+    font-size:1.25rem;
+    color:var(--wine);
+    margin-bottom:14px;
+  }
+  .fuga-title .emoji{font-size:1.4rem;}
+
+  .fuga-body p{
+    font-size:.98rem;
+    line-height:1.65;
+    color:#4a2436;
+    margin-bottom:10px;
+  }
+  .fuga-body p:last-child{margin-bottom:0;}
+  .fuga-body .label{
+    font-weight:700;
+    color:var(--magenta);
+  }
+  .fuga-body .alivio{
+    background:var(--pink-pastel);
+    border-radius:14px;
+    padding:14px 16px;
+    margin-top:6px;
+  }
+  .fuga-body .alivio .label{color:var(--wine);}
+
+  @media (min-width:720px){
+    .fuga-card{grid-template-columns:78px 1fr;}
+    .drop{--s:52px;}
+  }
+
+  /* ---------- STATS / COUNTER ---------- */
+  .stats{
+    position:relative;
+    margin:90px 0 0;
+    padding:90px 24px;
+    text-align:center;
+    background:linear-gradient(160deg, var(--wine), var(--magenta) 120%);
+    overflow:hidden;
+  }
+  .stats::before{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      radial-gradient(60% 60% at 85% 10%, rgba(245,149,194,.25), transparent 60%),
+      radial-gradient(50% 50% at 5% 100%, rgba(255,207,229,.18), transparent 60%);
+    pointer-events:none;
+  }
+  .stats-inner{position:relative; max-width:620px; margin:0 auto;}
+  .stats .kicker{
+    font-family:var(--hand);
+    color:var(--pink-light);
+    font-size:1.4rem;
+  }
+  .counter{
+    font-family:var(--display);
+    font-weight:700;
+    font-style:italic;
+    color:#fff;
+    font-size:clamp(4rem, 14vw, 7.5rem);
+    line-height:1;
+    margin:14px 0 6px;
+  }
+  .counter .unit{
+    font-size:.32em;
+    font-style:normal;
+    font-weight:600;
+    color:var(--pink-pastel);
+    margin-left:6px;
+  }
+  .stats p{
+    color:var(--pink-pastel);
+    font-size:clamp(1rem,2vw,1.15rem);
+    line-height:1.7;
+    max-width:520px;
+    margin:0 auto;
+  }
+  .stats p strong{color:#fff;}
+
+  /* ---------- CTA FINAL ---------- */
+  .cta-final{
+    padding:110px 24px 120px;
+    text-align:center;
+    background:var(--cream);
+  }
+  .cta-final .inner{max-width:600px; margin:0 auto;}
+  .cta-final h2{
+    font-family:var(--display);
+    font-weight:700;
+    font-style:italic;
+    color:var(--wine);
+    font-size:clamp(2rem, 5vw, 3rem);
+    line-height:1.15;
+    margin-bottom:20px;
+  }
+  .cta-final p{
+    font-size:clamp(1rem,2vw,1.1rem);
+    line-height:1.7;
+    color:#5a1030;
+    margin-bottom:38px;
+  }
+  .cta-final .btn{
+    background:linear-gradient(100deg, var(--magenta), var(--wine));
+    color:#fff;
+    font-size:1.08rem;
+    padding:20px 40px;
+    box-shadow:0 14px 34px -10px rgba(92,1,43,.55);
+  }
+  .cta-final .btn:hover{
+    background:linear-gradient(100deg, var(--pink-mid), var(--magenta));
+    box-shadow:0 18px 44px -8px rgba(92,1,43,.6);
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding:34px 24px;
+    text-align:center;
+    background:var(--wine);
+    color:var(--pink-pastel);
+    font-size:.85rem;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    font-weight:500;
+  }
+  footer span{color:var(--pink-light);}
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--pink-light);
+    outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="drop-float d1" data-parallax="0.06"></div>
+  <div class="drop-float d2" data-parallax="0.12"></div>
+  <div class="drop-float d3" data-parallax="0.08"></div>
+  <div class="drop-float d4" data-parallax="0.15"></div>
+
+  <span class="hero-eyebrow">psst... esto te va a doler un poquito 👀</span>
+  <h1>Las 10 Fugas<br>de Tiempo <em>⏳</em></h1>
+
+  <p class="hero-sub">
+    No es que te falten ganas ni que no trabajes duro. Es que estás intentando ser
+    la <strong>"mujer orquesta"</strong> — la que canta, toca y dirige al mismo tiempo —
+    y le estás regalando tus mejores horas a tareas que un sistema bien portado
+    podría resolver por ti.
+  </p>
+
+  <div class="hero-cta">
+    <a href="#fugas" class="btn">Ver el mapa completo <span class="arrow">→</span></a>
+  </div>
+
+  <svg class="hero-wave" viewBox="0 0 1440 90" preserveAspectRatio="none" width="100%" height="90">
+    <path d="M0,40 C240,90 480,0 720,30 C960,60 1200,10 1440,45 L1440,90 L0,90 Z" fill="#fff6fa"></path>
+  </svg>
+</header>
+
+<section class="intro-strip">
+  <p>Ve identificando las tuyas <span class="lead-word">una por una</span>... y prepárate,
+  porque seguro te vas a ver reflejada en más de una. Vamos de la fuga más
+  común a la más específica — así que entre más avances, más se pone interesante.</p>
+</section>
+
+<section class="fugas-section" id="fugas">
+  <div class="section-head reveal">
+    <span class="kicker">el mapa completo</span>
+    <h2>De la más común<br>a la más específica</h2>
+  </div>
+
+  <div class="timeline wrap">
+
+    <article class="fuga-card">
+      <div class="fuga-marker"><div class="drop"><span>01</span></div></div>
+      <div class="fuga-body">
+        <h3 class="fuga-title"><span class="emoji">📱</span> La esclava del DM</h3>
+        <p><span class="label">El síntoma:</span> Escribir "$85.000, disponible en talla M" por vigésima vez en el día — a las 11pm, en pleno domingo familiar, o mientras tu hijo te pide que lo mires jugar. El celular vibra y tú saltas como si te llamara el jefe (spoiler: el jefe eres tú).</p>
+        <div class="alivio"><p><span class="label">El alivio:</span> Un sistema coqueto que contesta las preguntas de siempre — precio, talla, disponibilidad, horario — al instante, en el segundo exacto en que llegan. Tú te enteras, revisas, y solo entras cuando el mensaje de verdad necesita tu toque personal. El resto, ya quedó resuelto mientras te tomabas tu tinto tranquila.</p></div>
+      </div>
+    </article>
+
+    <article class="fuga-card">
+      <div class="fuga-marker"><div class="drop"><span>02</span></div></div>
+      <div class="fuga-body">
+        <h3 class="fuga-title"><span class="emoji">🗓️</span> El ping-pong de la agenda</h3>
+        <p><span class="label">El síntoma:</span> "¿Puedes el martes?" — "Uy no, ¿el jueves a las 3?" — "Ah, a esa hora tengo algo" — cinco mensajes después, todavía no hay cita. Es agotador ser la secretaria de una empresa donde la única empleada eres tú.</p>
+        <div class="alivio"><p><span class="label">El alivio:</span> Un link donde tu clienta ve tus espacios reales (los que tú decidiste, no los que ella inventa) y se agenda sola, sin que tú muevas un dedo. Magia pura — y una de las cosas más fáciles de resolver, por cierto.</p></div>
+      </div>
+    </article>
+
+    <article class="fuga-card">
+      <div class="fuga-marker"><div class="drop"><span>03</span></div></div>
+      <div class="fuga-body">
+        <h3 class="fuga-title"><span class="emoji">🧠</span> La memoria de disco duro</h3>
+        <p><span class="label">El síntoma:</span> "Yo me acuerdo de todas mis clientas"... hasta el día que se te cruzan tres pedidos, se te olvida un seguimiento clave, y esa venta que ya tenías casi cerrada se enfría porque nadie le volvió a escribir. Tu cabeza no es (ni tiene por qué ser) un CRM.</p>
+        <div class="alivio"><p><span class="label">El alivio:</span> Un tablero central — bonito, simple, tuyo — que te dice exactamente a quién escribirle hoy y por qué, sin que tengas que forzar la memoria ni sentir ese "creo que se me quedó algo pendiente" que te persigue todo el día.</p></div>
+      </div>
+    </article>
+
+    <article class="fuga-card">
+      <div class="fuga-marker"><div class="drop"><span>04</span></div></div>
+      <div class="fuga-body">
+        <h3 class="fuga-title"><span class="emoji">🔔</span> La adicción al "plin"</h3>
+        <p><span class="label">El síntoma:</span> Frenas lo que sea que estés haciendo — cocinando, en una reunión, hasta bañándote — solo para chequear si entró un Me Gusta o un comentario. Ese "plin" te tiene secuestrada la concentración, y ni siquiera te das cuenta.</p>
+        <div class="alivio"><p><span class="label">El alivio:</span> Bloques de tiempo sagrados, protegidos por automatizaciones que filtran lo urgente de lo que puede esperar tranquilamente hasta que TÚ decidas mirar. No todo merece tu atención inmediata, aunque el celular insista en convencerte de lo contrario.</p></div>
+      </div>
+    </article>
+
+    <article class="fuga-card">
+      <div class="fuga-marker"><div class="drop"><span>05</span></div></div>
+      <div class="fuga-body">
+        <h3 class="fuga-title"><span class="emoji">🔄</span> El bucle del copy-paste</h3>
+        <p><span class="label">El síntoma:</span> Redactar el mismo mensaje de bienvenida por trigésima vez, armar la misma cotización desde cero cada vez como si fuera la primera. Tus dedos ya se saben el mensaje de memoria y aun así lo escribes entero, letra por letra.</p>
+        <div class="alivio"><p><span class="label">El alivio:</span> Plantillas que se disparan solas apenas alguien te escribe, te compra o te pide info — impecables, con tu tono, sin que tú tengas que estar ahí tecleando lo mismo por milésima vez.</p></div>
+      </div>
+    </article>
+
+    <article class="fuga-card">
+      <div class="fuga-marker"><div class="drop"><span>06</span></div></div>
+      <div class="fuga-body">
+        <h3 class="fuga-title"><span class="emoji">📂</span> El agujero negro digital</h3>
+        <p><span class="label">El síntoma:</span> Perder 15 minutos — que se sienten como una hora — buscando el link de pago o la foto buena del producto, porque todo está regado entre WhatsApp, la galería del celular y ese chat contigo misma donde te mandas cosas "para no perderlas" (y las pierdes igual).</p>
+        <div class="alivio"><p><span class="label">El alivio:</span> Un repositorio ordenado, bonito de ver, a un clic de distancia — donde cada cosa vive en su lugar y tú dejas de sentir que tu celular es una cartera sin fondo.</p></div>
+      </div>
+    </article>
+
+    <article class="fuga-card">
+      <div class="fuga-marker"><div class="drop"><span>07</span></div></div>
+      <div class="fuga-body">
+        <h3 class="fuga-title"><span class="emoji">🛍️</span> El insomnio post-venta</h3>
+        <p><span class="label">El síntoma:</span> Te compran a las 2am (bendito el algoritmo que no duerme) y tienes que levantarte medio dormida a mandar el acceso, el link o el correo de "gracias por tu compra". Tu descanso pagando los platos rotos del éxito.</p>
+        <div class="alivio"><p><span class="label">El alivio:</span> Correos y mensajes que entregan lo que vendes en el segundo exacto de la compra, sin importar si son las 2am o las 5am. Tu clienta feliz, tú roncando tranquila.</p></div>
+      </div>
+    </article>
+
+    <article class="fuga-card">
+      <div class="fuga-marker"><div class="drop"><span>08</span></div></div>
+      <div class="fuga-body">
+        <h3 class="fuga-title"><span class="emoji">🐙</span> La pulpo de los mil servicios</h3>
+        <p><span class="label">El síntoma:</span> Ofreces 50 cosas distintas "a ver cuál pega" — coaching, productos, asesorías, un poquito de todo — y terminas agotada, siendo apenas "promedio" en todo, en vez de brillar en lo que de verdad se te da increíble.</p>
+        <div class="alivio"><p><span class="label">El alivio:</span> Enfocarte en tu talento nato y venderlo bien específico. Lo ultraespecífico es lo que te hace magnética para tu cliente ideal — mientras que "hago de todo un poquito" no le dice nada a nadie.</p></div>
+      </div>
+    </article>
+
+    <article class="fuga-card">
+      <div class="fuga-marker"><div class="drop"><span>09</span></div></div>
+      <div class="fuga-body">
+        <h3 class="fuga-title"><span class="emoji">👩‍💻</span> El síndrome de la ingeniera frustrada</h3>
+        <p><span class="label">El síntoma:</span> Tres semanas peleándote con tutoriales de YouTube a la 1am, intentando conectar una plataforma que "según el video es facilísimo" (mentira). Terminas más frustrada que cuando empezaste, y encima ni te quedó bien.</p>
+        <div class="alivio"><p><span class="label">El alivio:</span> Delegar la tecnología a quien sí vive de eso. Tu tiempo rinde (y factura) más cuando te quedas en tu zona de genialidad — la que te hizo empezar este negocio, no la de pelearte con un tutorial en inglés.</p></div>
+      </div>
+    </article>
+
+    <article class="fuga-card">
+      <div class="fuga-marker"><div class="drop"><span>10</span></div></div>
+      <div class="fuga-body">
+        <h3 class="fuga-title"><span class="emoji">🎯</span> La trampa del "casi listo"</h3>
+        <p><span class="label">El síntoma:</span> Meses preparando el lanzamiento perfecto — el logo perfecto, la web perfecta, el copy perfecto — sin soltarlo nunca, porque "todavía le falta un detalle". Mientras tanto, cero ventas reales que te digan si a la gente de verdad le interesa.</p>
+        <div class="alivio"><p><span class="label">El alivio:</span> Lanzar un Producto Mínimo Viable — simple, rápido, imperfecto a propósito — y dejar que sean las ventas reales, no tu perfeccionismo, las que te digan qué ajustar.</p></div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stats-inner reveal">
+    <span class="kicker">y todo eso suma...</span>
+    <div class="counter"><span id="counterNum">0</span><span class="unit">horas / semana</span></div>
+    <p>Juntas, estas 10 fugas se comen más de <strong>15 horas a la semana</strong>.
+    Horas de vida que no vuelven — ni con el mejor café del mundo.</p>
+  </div>
+</section>
+
+<section class="cta-final" id="cta">
+  <div class="inner reveal">
+    <h2>¿Miramos con lupa cuál te está desangrando el negocio hoy mismo?</h2>
+    <p>Agenda una auditoría gratuita de 20 minutos conmigo y cerramos, juntas, la fuga que más te está costando.</p>
+    <a href="https://calendly.com/aurushen_systems/30min" target="_blank" rel="noopener" class="btn">Agendar mi auditoría gratis <span class="arrow">→</span></a>
+  </div>
+</section>
+
+<footer>
+  Vizier <span>Systems</span> — sistemas con actitud para negocios que no tienen tiempo que perder
+</footer>
+
+<script>
+  // Scroll-reveal
+  const revealEls = document.querySelectorAll('.fuga-card, .reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('is-visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.18, rootMargin: '0px 0px -60px 0px' });
+  revealEls.forEach(el => io.observe(el));
+
+  // give .reveal the same base state as .fuga-card via class toggle
+  document.querySelectorAll('.reveal').forEach(el=>{
+    el.style.opacity = 0;
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1)';
+  });
+  const revealObserver = new MutationObserver(()=>{});
+  document.querySelectorAll('.reveal').forEach(el=>{
+    const obs = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          e.target.style.opacity = 1;
+          e.target.style.transform = 'translateY(0)';
+          obs.unobserve(e.target);
+        }
+      });
+    }, {threshold:0.2});
+    obs.observe(el);
+  });
+
+  // Counter animation
+  const counterEl = document.getElementById('counterNum');
+  let counted = false;
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !counted) {
+        counted = true;
+        const target = 15;
+        const duration = 1400;
+        const start = performance.now();
+        function tick(now){
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          counterEl.textContent = Math.round(eased * target);
+          if (progress < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }
+    });
+  }, { threshold: 0.5 });
+  counterObserver.observe(document.querySelector('.stats-inner'));
+
+  // Subtle parallax on hero drops
+  const floaters = document.querySelectorAll('[data-parallax]');
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      window.requestAnimationFrame(() => {
+        const y = window.scrollY;
+        floaters.forEach(el => {
+          const speed = parseFloat(el.getAttribute('data-parallax'));
+          el.style.transform = (el.className.includes('d1') || el.className.includes('d3'))
+            ? `rotate(-45deg) translateY(${y * speed}px)`
+            : `rotate(30deg) translateY(${y * speed}px)`;
+        });
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
+</script>
+
+</body>
+</html>
